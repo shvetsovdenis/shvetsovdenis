@@ -4,23 +4,30 @@
 
 ## Problem
 
-A candidate can apply more than once while a recruiter’s decision or question arrives through a different channel. Reading everything in isolation creates duplicate work and makes it easy to miss what actually needs a decision.
+Applications, repeat submissions, and recruiter feedback arrive in different places. It's easy to count the same response twice or miss a decision. It’s also hard to see which vacancies are attracting candidates and where more sourcing effort would help.
 
 ## Solution
 
-Secretary reconciles incoming applications and recruiter updates with candidate records in CiVi and a working spreadsheet. It produces a digest of new evidence, unresolved questions, and actions that still need approval.
+Secretary reconciles incoming applications and recruiter feedback with CiVi and Google Sheets. It turns the same records into scheduled digests for day-to-day decisions and charts for reviewing sourcing performance.
 
 ### Features
 
-- Regular summaries of email, CiVi records, and relevant recruiter messages.
-- Repeat handling that distinguishes an unchanged application from a materially updated CV.
-- Deferred decisions with a reason and a return date or condition.
-- Separate reporting of recruiter questions, even when a status update is already in the digest.
-- Explicit approval before referrals and separate tracking of prepared and confirmed submissions.
+- Scheduled recruiting digests cover new applications, recruiter feedback, and cases that need attention. Telegram integration delivers updates for review.
+- Repeat handling distinguishes an unchanged application from a materially updated CV.
+- Deferred decisions have a reason and a return date or condition. Outstanding recruiter questions remain visible even when the candidate's status changes.
+- Referrals require explicit approval. Prepared and confirmed submissions are tracked separately.
+
+### Analytics and charts
+
+- **Application volume:** tracks responses by vacancy and distinguishes new applications, repeats, and confirmed referrals.
+- **Rejection analysis:** reviews documented recruiter feedback for recurring reasons and keeps unknown reasons separate.
+- **Google Sheets charts:** show candidates sent to each recruiter and compare days in publication with candidates sent to recruiters by vacancy.
+
+Together, these views help decide which postings to keep promoting, revisit, or pause. A referral is not counted as a hire, and a response is not attributed to a specific post without evidence.
 
 ## My contribution
 
-I designed the operating rules, decision states, digest formats, and approval points. I refine them using cases from daily work: an unchanged repeat is acknowledged without inflating the backlog, while an updated CV is reviewed in the context of the existing application.
+I designed the operating rules, decision states, scheduled digests, Telegram delivery workflow, reporting metrics, and approval points. I refine them through daily use: for example, an unchanged repeat is visible without inflating the backlog, while an updated CV is reviewed against the existing application.
 
 ## Architecture
 
@@ -29,18 +36,22 @@ flowchart LR
     Mail["Incoming email"] --> Agent["AI-assisted reconciliation"]
     CiVi["CiVi recruiting records"] <--> Agent
     Messages["Recruiter messages"] --> Agent
-    Sheet["Working spreadsheet and rules"] <--> Agent
-    Agent --> Digest["Digest and proposed decisions"]
+    Sheet["Google Sheets: work records and rules"] <--> Agent
+    Agent --> Digest["Scheduled digests"]
+    Digest --> Telegram["Telegram updates"]
     Digest --> Review["Human review and approval"]
+    Telegram --> Review
     Review --> Referral["Authorized referral"]
     Referral --> Sheet
+    Sheet --> Charts["Application, referral, and rejection analysis"]
+    Charts --> Sourcing["Sourcing decisions"]
 ```
 
-**Tools:** ChatGPT, Gmail, CiVi, Google Sheets, WhatsApp, scheduled checks.
+**Tools:** ChatGPT, Gmail, CiVi, Google Sheets, Telegram, WhatsApp, scheduled checks.
 
 ## Results and verification
 
-The workflow is used in day-to-day sourcing. An unchanged repeat can appear in a full digest without becoming a new applicant, backlog item, or referral. A referral is counted as completed only when submission is confirmed. These controls improve the reliability of the work record; they are not a claim about hiring conversion or hours saved.
+The workflow is used in day-to-day sourcing. An unchanged repeat can appear in a full digest without becoming a new applicant, backlog item, or referral. A referral is counted as completed only after the submission is confirmed. Charts keep response volume separate from confirmed referrals, so a busy vacancy is not mistaken for one that yields more candidates for recruiters.
 
 **Status:** in use. Candidate identities, messages, and working records are private.
 
