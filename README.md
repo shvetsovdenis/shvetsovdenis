@@ -8,7 +8,7 @@ I build tools around work I do myself: sourcing candidates, coordinating recruit
 
 ### [Pult Sourcer · Recruiting operations dashboard](https://github.com/shvetsovdenis/shvetsovdenis/blob/main/projects/pult-sourcer.md)
 
-**Creator and product owner.** A workspace for Facebook group sourcing, vacancy history, publication scheduling, and Autopilot queues. In one 12-day period, Pult recorded **78 posts and 199 comment updates**.
+**Creator and product owner.** A multi-user workspace for Facebook group sourcing, with role-based access and separate Autopilot queues for publishers. One vacancy handoff covered **162 unique groups and 144 post links** reconciled against publication history.
 
 ### [Secretary · AI-assisted recruiting operations](https://github.com/shvetsovdenis/shvetsovdenis/blob/main/projects/secretary.md)
 
