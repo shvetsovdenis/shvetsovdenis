@@ -1,16 +1,23 @@
 # Pult Sourcer | Recruiting operations dashboard
 
+
 **Creator and product owner · AI-assisted development · In use**
+
 
 ## Problem
 
+
 Publishing vacancies across Facebook groups makes it hard to track where a post is live, which groups need an update, and what should not be repeated. I needed one workspace for those decisions without losing the option to work manually.
+
 
 ## Solution
 
-Pult Sourcer brings vacancy planning, a reusable group catalog, publication history, and scheduled work together. A browser extension executes eligible Autopilot tasks in an authorized browser session and reports the result back to the dashboard.
+
+Pult Sourcer is a multi-user recruiting platform with role-based access and separate Autopilot queues for each publisher. It brings vacancy planning, a reusable group catalog, publication history, and scheduled work together. A browser extension executes eligible Autopilot tasks in an authorized browser session and reports the result back to the dashboard.
+
 
 ### Workflow and features
+
 
 - **Plan work by vacancy.** See which groups are ready to join, publish to, or update. Check the latest post link, follow-up date, and activity history without searching across Facebook tabs.
 - **Maintain a shared group catalog.** Import Excel lists, deduplicate by normalized group URL, organize groups by tags, and review imported names against Facebook before accepting replacements.
@@ -19,11 +26,15 @@ Pult Sourcer brings vacancy planning, a reusable group catalog, publication hist
 - **Avoid duplicate posts.** An uncertain outcome is flagged for review rather than blindly retried. The queue also distinguishes delayed starts and results that arrive after a task was issued.
 - **Manage access and data.** Separate user roles, export to Excel, and use the interface in Russian, English, or Hebrew.
 
+
 ## My contribution
+
 
 I created the product around my own sourcing workflow and lead it from requirements and interface design to release priorities and browser-based acceptance testing. One key decision was to treat an unknown publication outcome differently from a confirmed failure: a lost confirmation is not a reason to publish again.
 
+
 ## Architecture
+
 
 ```mermaid
 flowchart LR
@@ -37,12 +48,17 @@ flowchart LR
     Queue --> Telegram["Telegram notifications"]
 ```
 
+
 **Stack:** TypeScript, React, Vinext, Chromium browser extension, Cloudflare D1, Telegram, GitHub Actions.
+
 
 ## Results and verification
 
-In one 12-day operating period, Pult recorded **78 posts and 199 comment updates**. These figures measure activity, not reach or hires. Acceptance work covers queue scheduling, prevention of duplicate actions, and handling of late results. Production is on Cloudflare; a separate Node.js and SQLite deployment has been rehearsed on Hetzner, but the production migration is not complete.
+
+For one vacancy campaign, the activity log recorded **78 posts and 199 comment updates from November 19 to 30, 2026**. These are campaign activity counts, not platform-wide totals, reach, or hires. Acceptance work covers queue scheduling, prevention of duplicate actions, and handling of late results. Production is on Cloudflare; a separate Node.js and SQLite deployment has been rehearsed on Hetzner, but the production migration is not complete.
+
 
 **Status:** in use. Source code and working data are private.
+
 
 [Back to projects](../README.md)
