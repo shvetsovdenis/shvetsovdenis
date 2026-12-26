@@ -10,7 +10,7 @@ Publishing vacancies across Facebook groups makes it hard to track where a post 
 
 Pult Sourcer is a multi-user recruiting platform with role-based access and separate Autopilot queues for each publisher. It brings vacancy planning, a reusable group catalog, publication history, and scheduled work together. A browser extension executes eligible Autopilot tasks in an authorized browser session and reports the result back to the dashboard.
 
-A user signs in to the dashboard and has access based on their role. A publisher represents the Facebook publishing profile and has its own queue.
+A publisher is a workspace linked to a Facebook publishing profile and its own queue. Multiple users can collaborate in one workspace, while independent publishers cannot access each other’s vacancies. The shared group catalog is separate from each publisher’s notes and exclusions and from each vacancy’s publication history.
 
 ### Workflow and features
 
@@ -18,7 +18,8 @@ A user signs in to the dashboard and has access based on their role. A publisher
 - **Maintain a shared group catalog.** Import Excel lists, deduplicate by normalized group URL, organize groups by tags, and review imported names against Facebook before accepting replacements.
 - **Choose how to execute.** Work manually, use assisted browser actions, or schedule an Autopilot queue for a specific publisher. Queues cover new posts, comment updates, and reposts.
 - **Monitor execution.** See planned and running queues, estimated completion and remaining time, and exceptions that need help. Choose whether routine progress is sent to Telegram.
-- **Avoid duplicate posts.** An uncertain outcome is flagged for review rather than blindly retried. The queue also distinguishes delayed starts and results that arrive after a task was issued.
+- **Lock the plan at scheduling time.** Autopilot captures the chosen groups, actions, copy, and images. Editing the vacancy later does not silently change a scheduled job.
+- **Recover without publishing twice.** A later queue waits for the active one to finish. A late browser confirmation belongs to the original job; if publication cannot be confirmed, Autopilot flags the outcome for review rather than submitting again.
 - **Hand off campaigns between publishers.** Export a vacancy’s groups to Excel and import them into another publisher’s workspace with the latest post links, publication and update dates, and group status.
 - **Work in three languages.** The interface supports Russian, English, and Hebrew.
 
@@ -44,7 +45,9 @@ flowchart LR
 
 ## Results and verification
 
-For a field technician vacancy, a December 8, 2026 export contained **162 unique groups**, including **136 still in use**. I reconciled **144 current post links** against the publication history for the handoff. These are records from one campaign, not a count of new posts, reach, or hires. Acceptance work covers queue scheduling, prevention of duplicate actions, and handling of late results. Production is on Cloudflare; a separate Node.js and SQLite deployment has been rehearsed on Hetzner, but the production migration is not complete.
+For a field technician vacancy, a December 8, 2026 export contained **162 unique groups**, including **136 still in use**. I reconciled **144 current post links** against the publication history for the handoff. These are records from one campaign, not a count of new posts, reach, or hires. 
+
+In a separate recovery rehearsal on Hetzner, I restored a database snapshot containing **39 tables and 291,639 records** into SQLite and verified database integrity and relationships. Production remains on Cloudflare; this tested recovery on a separate environment, not the production cutover.
 
 **Status:** in use. Source code and working data are private.
 
